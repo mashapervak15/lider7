@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нірмал Пурджа: психологічний портрет лідера</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#08131f; --ice:#eef5fa; --gold:#f5b73c; --red:#d1403a; --blue:#4a93cf;
+  --good:#8fe0ae; --bad:#ff9a84; --glass:rgba(8,19,31,.66);
+  --head:'Montserrat','Segoe UI',system-ui,sans-serif; --body:'Manrope','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:min(1vw,1.78vh)}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--ice);font-family:var(--body)}
+.deck{position:fixed;inset:0}
+canvas#snow{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.5}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.03);
+  transition:opacity .9s ease,visibility .9s,transform 1.4s cubic-bezier(.2,.8,.2,1);overflow:hidden;
+  padding:4.6rem 5rem 5.4rem;display:grid;grid-template-columns:1.12fr .88fr;gap:3.4rem;align-items:center}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.bgA{background:linear-gradient(160deg,#06101b 0%,#0d2a44 55%,#1b4a6e 100%)}
+.bgB{background:linear-gradient(170deg,#1a0f26 0%,#5b2740 55%,#d1703a 130%)}
+.bgC{background:linear-gradient(165deg,#0a1a2a 0%,#164463 55%,#4a93cf 140%)}
+.bgD{background:linear-gradient(170deg,#12161d 0%,#2c2a35 50%,#7c5a2c 135%)}
+.aur{position:absolute;inset:-20%;z-index:0;pointer-events:none;
+  background:radial-gradient(40% 30% at 20% 30%,rgba(245,183,60,.16),transparent 70%),radial-gradient(35% 35% at 80% 70%,rgba(74,147,207,.22),transparent 70%);
+  animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate(6%,-5%) rotate(8deg) scale(1.15)}}
+.ridge{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:0;pointer-events:none;opacity:.3;transform:translateX(calc(var(--mx,0)*1.8rem))}
+.ridge svg{width:110%;height:100%;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-6%)}}
+.flags{position:absolute;top:0;left:0;right:0;height:2.2rem;z-index:6;display:flex;opacity:.92;transform-origin:top;animation:sway 5s ease-in-out infinite alternate;
+ clip-path:polygon(0 0,100% 0,100% 55%,98% 100%,96% 55%,94% 100%,92% 55%,90% 100%,88% 55%,86% 100%,84% 55%,82% 100%,80% 55%,78% 100%,76% 55%,74% 100%,72% 55%,70% 100%,68% 55%,66% 100%,64% 55%,62% 100%,60% 55%,58% 100%,56% 55%,54% 100%,52% 55%,50% 100%,48% 55%,46% 100%,44% 55%,42% 100%,40% 55%,38% 100%,36% 55%,34% 100%,32% 55%,30% 100%,28% 55%,26% 100%,24% 55%,22% 100%,20% 55%,18% 100%,16% 55%,14% 100%,12% 55%,10% 100%,8% 55%,6% 100%,4% 55%,2% 100%,0 55%)}
+@keyframes sway{to{transform:skewX(-1.2deg) scaleY(1.12)}}
+.flags i{flex:1}.flags i:nth-child(5n+1){background:#3b82c4}.flags i:nth-child(5n+2){background:#f4f4f4}
+.flags i:nth-child(5n+3){background:#d1403a}.flags i:nth-child(5n+4){background:#3e9b5f}.flags i:nth-child(5n){background:#f2b035}
+
+.txt{position:relative;z-index:2;min-width:0}
+.pics{position:relative;z-index:2;display:grid;gap:1.3rem;height:100%;max-height:80vh;min-height:0;
+  transform:translate3d(calc(var(--mx,0)*-.9rem),calc(var(--my,0)*-.6rem),0);transition:transform .5s ease-out}
+.pics.trio{grid-template-columns:1fr 1fr;grid-template-rows:1.35fr 1fr}.pics.trio .ph:first-child{grid-column:1/3}
+.pics.duo{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.pics.maplay{grid-template-columns:1fr 1fr;grid-template-rows:1.9fr 1fr}.pics.maplay .mapbox{grid-column:1/3}
+
+h1,h2{font-family:var(--head);line-height:1.06}
+h2{font-size:3.15rem;font-weight:800;margin-bottom:1rem;letter-spacing:-.015em;position:relative;padding-bottom:.8rem}
+h2::after{content:'';position:absolute;left:0;bottom:0;height:.32rem;width:0;border-radius:.2rem;background:linear-gradient(90deg,var(--gold),transparent)}
+.slide.active h2::after{animation:uline 1.2s .5s ease forwards}
+@keyframes uline{to{width:11rem}}
+h1{font-size:7.2rem;font-weight:800;letter-spacing:-.03em;line-height:1;text-shadow:0 .4rem 2.4rem rgba(0,0,0,.6)}
+.kick{font-family:var(--head);font-size:1.35rem;font-weight:700;color:var(--gold);margin-bottom:.9rem}
+p,li,.t{font-size:1.5rem;line-height:1.4}
+.lead{font-size:1.75rem;line-height:1.38}
+.small{font-size:1.1rem;opacity:.8;margin-top:.8rem;line-height:1.4}
+b,strong{color:var(--gold);font-weight:800}
+
+/* photos */
+.ph{position:relative;margin:0;border-radius:.6rem;overflow:hidden;border:.35rem solid #f4f7fa;box-shadow:0 1.4rem 3rem rgba(0,0,0,.55);
+  background:linear-gradient(135deg,#17344f,#0b1a29);min-height:0;transform:rotate(var(--r,0deg)) scale(.9);opacity:0}
+.slide.active .ph{animation:pop .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,.3s)}
+@keyframes pop{from{opacity:0;transform:translateY(3rem) rotate(calc(var(--r,0deg) * 2)) scale(.86)}to{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.slide.active .ph img{animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.15) translate(-1.5%,-1%)}}
+.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.slide.active .ph::after{animation:sheen 1.6s calc(var(--d,.3s) + .9s) ease forwards}
+@keyframes sheen{to{transform:translateX(120%)}}
+.ph:hover{z-index:4;transform:rotate(0) scale(1.04)!important;transition:transform .35s}
+.ph.missing img{display:none}
+.ph.missing{background:linear-gradient(135deg,#17344f,#0b1a29)}
+body.help .ph.missing::before{content:attr(data-file);position:absolute;inset:auto 0 0 0;padding:.6rem .8rem;font-size:1.1rem;font-weight:800;background:rgba(0,0,0,.7);color:var(--gold);z-index:2}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(1.6rem)}
+.slide.active .rv{animation:rv .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,.1s)}
+@keyframes rv{to{opacity:1;transform:none}}
+
+/* components */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.1rem 0}
+.stat{background:var(--glass);border-left:.4rem solid var(--gold);padding:.8rem 1.2rem;border-radius:.4rem;backdrop-filter:blur(6px)}
+.stat .num{font-family:var(--head);font-size:3.3rem;font-weight:800;color:#fff;line-height:1}
+.stat span{display:block;font-size:1.15rem;margin-top:.4rem;opacity:.92;line-height:1.3}
+.tl{display:grid;gap:.7rem;margin-top:.3rem}
+.ti{display:grid;grid-template-columns:7.4rem 1fr;gap:1.2rem;align-items:baseline;background:var(--glass);padding:.6rem 1.2rem;border-radius:.4rem;border-left:.35rem solid var(--blue)}
+.ti i{font-style:normal;font-family:var(--head);font-weight:800;font-size:1.6rem;color:var(--gold)}
+.ti span{font-size:1.4rem;line-height:1.35}
+.cards{display:grid;gap:.9rem}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}
+.card{background:var(--glass);padding:.8rem 1.2rem;border-radius:.5rem;backdrop-filter:blur(6px);border-top:.3rem solid var(--gold);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-.3rem);box-shadow:0 .8rem 2rem rgba(245,183,60,.25)}
+.card h3{font-family:var(--head);font-size:1.4rem;font-weight:700;margin-bottom:.25rem}
+.card p{font-size:1.22rem;line-height:1.33}
+.card em{display:block;margin-top:.3rem;font-size:1.1rem;opacity:.85;font-style:normal;color:var(--gold)}
+.good .card{border-top-color:var(--good)}.good .card h3{color:var(--good)}
+.bad .card{border-top-color:var(--bad)}.bad .card h3{color:var(--bad)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;margin-top:.9rem}
+.vs .card{text-align:center}.vs .x{font-family:var(--head);font-size:2rem;font-weight:800;color:var(--gold)}
+.vs .x{animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+.quote{border-left:.4rem solid var(--gold);padding-left:1.3rem;font-family:var(--head);font-style:italic;font-weight:600;font-size:1.6rem;line-height:1.33;margin-top:1rem}
+
+/* leader fact badge */
+.fact{margin-top:1rem;position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;
+  background:linear-gradient(100deg,rgba(245,183,60,.24),rgba(245,183,60,.06));border:.12rem solid rgba(245,183,60,.6);border-radius:.6rem;padding:.7rem 1.2rem}
+.fact .ic{font-size:2rem;line-height:1;color:var(--gold);animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.3) rotate(20deg);opacity:.7}}
+.fact h4{font-family:var(--head);font-size:1.08rem;font-weight:700;color:var(--gold);margin-bottom:.15rem}
+.fact p{font-size:1.18rem;line-height:1.35}
+.fact::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.25) 50%,transparent 60%);transform:translateX(-120%)}
+.slide.active .fact::after{animation:sheen 2.2s 1.8s ease infinite}
+
+/* slide 6: map */
+.big{font-family:var(--head);font-size:6.6rem;font-weight:800;line-height:.95;color:#fff;display:flex;align-items:baseline}
+.big small{font-size:2rem;font-weight:700;color:var(--gold);margin-left:1rem}
+.now{font-family:var(--head);font-weight:700;font-size:1.9rem;margin:.7rem 0 .2rem;min-height:2.4rem;color:var(--gold)}
+.prog{display:flex;gap:.4rem;align-items:flex-end;height:3.4rem;margin:.6rem 0 1rem}
+.prog i{flex:1;height:100%;background:rgba(255,255,255,.18);clip-path:polygon(50% 0,100% 100%,0 100%);transition:.5s}
+.prog i.on{background:linear-gradient(#fff,var(--gold));transform:scaleY(1.12);transform-origin:bottom}
+.mapbox{position:relative;border-radius:.7rem;border:.3rem solid rgba(255,255,255,.35);overflow:hidden;background:radial-gradient(90% 90% at 30% 20%,#14385a,#08182a);box-shadow:0 1.4rem 3rem rgba(0,0,0,.55);min-height:0}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox .cap{position:absolute;left:1rem;top:.7rem;font-family:var(--head);font-weight:700;font-size:1.05rem;opacity:.75}
+.mapbox text{font-family:var(--head)}
+@keyframes ring{from{r:10;opacity:.9}to{r:42;opacity:0}}
+
+/* slide 15 */
+.alt{display:flex;align-items:flex-end;gap:1.4rem;height:12rem;margin:1.2rem 0 .4rem}
+.alt div{flex:1;background:linear-gradient(var(--gold),#a35a1d);border-radius:.4rem .4rem 0 0;position:relative;height:var(--h);transform:scaleY(0);transform-origin:bottom}
+.slide.active .alt div{animation:grow2 1.2s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+@keyframes grow2{to{transform:scaleY(1)}}
+.alt div b{position:absolute;top:-1.8rem;left:0;right:0;text-align:center;font-size:1.15rem;color:#fff}
+.alt div span{position:absolute;bottom:.4rem;left:0;right:0;text-align:center;font-size:1.05rem;font-weight:800;color:#1a1208}
+
+/* full-bleed slides */
+.slide.full{display:block;padding:0}
+.slide.full .fullbg{position:absolute;inset:0;background:#0b1a29}
+.slide.full .fullbg .ph{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;transform:none!important;opacity:0;animation:none}
+.slide.full.active .fullbg .ph{animation:fadeIn 1.6s forwards}
+.slide.full .fullbg .ph::after{display:none}
+@keyframes fadeIn{to{opacity:1}}
+.slide.full .shade{position:absolute;inset:0;z-index:1}
+.slide.hero .shade{background:linear-gradient(0deg,rgba(4,10,18,.94) 0%,rgba(4,10,18,.78) 30%,rgba(4,10,18,.18) 62%,rgba(4,10,18,.05) 100%)}
+.slide.hero .txt{position:absolute;left:6rem;right:6rem;bottom:6.4rem;z-index:3}
+.slide.hero .tag{font-family:var(--head);font-weight:600;font-size:2.1rem;line-height:1.35;margin-top:1.1rem;max-width:60rem;min-height:2.8rem}
+.slide.hero .tag::after{content:'|';margin-left:.2rem;color:var(--gold);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.slide.hero .meta{display:flex;gap:2.4rem;margin-top:1.4rem;font-size:1.25rem;opacity:.9;font-weight:600}
+.slide.hero .meta span{border-left:.25rem solid var(--gold);padding-left:.8rem}
+.slide.mem .shade{background:linear-gradient(90deg,rgba(2,5,9,.95) 0%,rgba(2,5,9,.75) 55%,rgba(2,5,9,.3) 100%),linear-gradient(0deg,rgba(2,5,9,.85),transparent 50%)}
+.slide.mem .ph img{filter:grayscale(.9) contrast(1.05)}
+.slide.full.mem .txt{position:absolute;left:6rem;max-width:56%;top:50%;transform:translateY(-50%);z-index:3}
+.slide.mem h2{font-size:3.4rem}
+.slide.mem .ti{border-left-color:var(--bad)}
+.gal{position:absolute;right:5rem;bottom:6.5rem;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;width:36%;height:46%}
+.gal .ph{border-width:.3rem}
+
+/* UI */
+.ui{position:fixed;z-index:20;display:flex;gap:.8rem;align-items:center}
+.ui.top{top:2.8rem;right:2rem}
+.btn{background:rgba(8,19,31,.7);color:#fff;border:.12rem solid rgba(255,255,255,.35);width:3.6rem;height:3.6rem;border-radius:50%;font-size:1.7rem;cursor:pointer;display:grid;place-items:center;transition:.25s;font-family:var(--body)}
+.btn:hover{background:var(--gold);color:#111;border-color:var(--gold);transform:scale(1.1)}
+.nav{position:fixed;z-index:20;bottom:1.4rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.4rem}
+.dots{display:flex;gap:.55rem}
+.dots i{width:.85rem;height:.85rem;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:.3s}
+.dots i.on{background:var(--gold);transform:scale(1.5)}
+.count{font-family:var(--head);font-weight:700;font-size:1.25rem;min-width:5rem;text-align:center}
+.bar{position:fixed;left:0;bottom:0;height:.45rem;background:linear-gradient(90deg,var(--blue),var(--gold));z-index:21;transition:width .6s}
+
+@media (max-aspect-ratio:1/1){
+  html{font-size:min(3.1vw,1.55vh)}
+  .slide{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:4.5rem 2rem 5.5rem;gap:1.4rem;overflow-y:auto;align-items:start}
+  .pics{order:-1;height:26vh;min-height:0;grid-template-columns:repeat(3,1fr)!important;grid-template-rows:1fr!important}
+  .pics .ph:first-child{grid-column:auto!important}.pics .ph:nth-child(n+4){display:none}
+  .pics.maplay .mapbox{display:none}
+  h1{font-size:4.6rem}h2{font-size:2.8rem}
+  .c2,.c3,.stats{grid-template-columns:1fr 1fr}
+  .slide.hero .txt,.slide.full.mem .txt{left:2rem;right:2rem;max-width:none}
+  .gal{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<canvas id="snow"></canvas>
+<div class="ui top"><button class="btn" id="fs" title="Повний екран (F)" aria-label="Повний екран">⛶</button></div>
+<div class="nav">
+  <button class="btn" id="prev" aria-label="Назад">‹</button>
+  <div class="dots" id="dots"></div>
+  <div class="count" id="count"></div>
+  <button class="btn" id="next" aria-label="Далі">›</button>
+</div>
+<div class="bar" id="bar"></div>
+
+<script>
+/* ФОТО: файли лежать у папці img/ (p01.jpg … p18.jpg).
+   Формат: P('p05','опис','позиція кадру'). Позиція — необов'язкова (наприклад '50% 20%'),
+   вона підказує, яку частину фото тримати в кадрі. Додайте ?help до адреси, щоб побачити порожні кадри. */
+const P = (f,d,pos) => ({f,d,pos});
+
+const ridge = `<div class="ridge"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-90 90 60 150-130 130 120 90-60 170 110 110-80 160 120 180-100v250z" fill="#fff"/><path d="M0 300v-60l160-70 120 50 200-110 170 130 140-60 200 90 210-60v150z" fill="#9cc7e6"/></svg></div>`;
+const flags = `<div class="flags">${'<i></i>'.repeat(40)}</div>`;
+const FACT = (t,d)=>`<div class="fact rv" style="--d:${d}s"><span class="ic">✦</span><div><h4>Лідер у фактах</h4><p>${t}</p></div></div>`;
+
+const S = [];
+
+/* 1 */ S.push({cls:'full hero bgA',full:true,
+  photos:[P('p11','Команда на вершині з прапором Project Possible','50% 35%')],
+  html:`<p class="kick rv" style="--d:.5s">Психологія лідерства</p>
+  <h1 class="rv" style="--d:.7s">Нірмал Пурджа</h1>
+  <p class="tag" id="tag" data-text="Психологічний портрет лідера, який вимірював можливе висотою гір"></p>
+  <div class="meta rv" style="--d:1.2s"><span>1983–2026</span><span>Підготувала: Первак Марія, ЛНУ імені Івана Франка</span></div>`});
+
+/* 2 */ S.push({cls:'bgA',lay:'trio',
+  photos:[P('p16','Команда на базовому таборі','50% 40%'),P('p17','Пурджа посміхається на базовому таборі','50% 25%'),P('p09','Портрет у кепці Nimsdai','50% 30%')],
+  html:`<p class="kick rv">Хто він</p><h2 class="rv" style="--d:.2s">Нірмал «Німс» Пурджа</h2>
+  <p class="lead rv" style="--d:.35s">Колишній військовий, альпініст і лідер, чий стиль визначили дисципліна, ризик і віра у «неможливе».</p>
+  <div class="stats">
+   <div class="stat rv" style="--d:.5s"><b class="num" data-n="14">0</b><span>восьмитисячників за 189 днів у 2019 році</span></div>
+   <div class="stat rv" style="--d:.65s"><b class="num" data-n="56">0</b><span>сходжень на вершини понад 8000 м до червня 2026</span></div>
+   <div class="stat rv" style="--d:.8s"><b class="num" data-n="10">0</b><span>непальців на першому зимовому К2 (2021)</span></div>
+   <div class="stat rv" style="--d:.95s"><b class="num" data-n="1">0</b><span>перший гуркха в спецпідрозділі SBS</span></div>
+  </div>
+  ${FACT('У Непалі його називають «Німс-дай»: <b>«дай»</b> означає «старший брат». Це звертання з повагою до людини, за якою йдуть.',1.2)}`});
+
+/* 3 */ S.push({cls:'bgC',lay:'trio',
+  photos:[P('p03','Альпіністи над хмарами','50% 40%'),P('p12','Чорно-біле обличчя, уважний погляд','50% 30%'),P('p13','Підйом над хмарами','50% 30%')],
+  html:`<p class="kick rv">Біографія · дитинство</p><h2 class="rv" style="--d:.2s">Село під Дхаулагірі й бідність без шльопанців</h2>
+  <div class="tl">
+   <div class="ti rv" style="--d:.4s"><i>1983</i><span>Народився в селі Дана (район Мягді) на висоті 1600 м, під горою Дхаулагірі.</span></div>
+   <div class="ti rv" style="--d:.55s"><i>4 роки</i><span>Родина переїхала до Читвану на рівнину. Жили дуже бідно, він згадував, що не мав навіть шльопанців.</span></div>
+   <div class="ti rv" style="--d:.7s"><i>Школа</i><span>Троє старших братів-гуркхів оплатили навчання в школі з англійською мовою. Вісім років він жив у пансіоні.</span></div>
+   <div class="ti rv" style="--d:.85s"><i>Спорт</i><span>Кікбоксинг, а пізніше диплом із менеджменту безпеки в Лафборо.</span></div>
+  </div>
+  ${FACT('Першою командою, яка в нього повірила, була родина: брати вклали гроші в його освіту.',1.1)}`});
+
+/* 4 */ S.push({cls:'bgD',lay:'duo',
+  photos:[P('p02','Присяга гуркхи та портрет солдата у формі','50% 40%'),P('p12','Чорно-біле обличчя, уважний погляд','50% 28%')],
+  html:`<p class="kick rv">Біографія · армія</p><h2 class="rv" style="--d:.2s">Гуркха, а потім перший гуркха в SBS</h2>
+  <div class="tl">
+   <div class="ti rv" style="--d:.4s"><i>2003</i><span>Вступає до британських гуркхів, елітної частини армії.</span></div>
+   <div class="ti rv" style="--d:.55s"><i>2009</i><span>Проходить відбір до SBS і стає першим гуркхою в цьому підрозділі.</span></div>
+   <div class="ti rv" style="--d:.7s"><i>Фах</i><span>Спеціаліст із ведення війни в холоді. Гори й лід стали його «робочим середовищем».</span></div>
+  </div>
+  <p class="quote rv" style="--d:.9s">За його розповідями, куля влучила в приклад гвинтівки біля самої шиї.</p>
+  ${FACT('Бути «першим» в елітному підрозділі означало щодня доводити свою вартість.',1.2)}`});
+
+/* 5 */ S.push({cls:'bgC',lay:'trio',
+  photos:[P('p04','Підйом у зв’язці з іншими альпіністами','50% 40%'),P('p06','Пурджа з мотузками в горах','50% 25%'),P('p15','Підйом по снігу в хмарах','50% 25%')],
+  html:`<p class="kick rv">Біографія · шлях у гори</p><h2 class="rv" style="--d:.2s">Від солдата до альпініста</h2>
+  <div class="tl">
+   <div class="ti rv" style="--d:.35s"><i>2012</i><span>Лобуче-Іст без жодного досвіду альпініста</span></div>
+   <div class="ti rv" style="--d:.45s"><i>2014</i><span>Дхаулагірі: перший восьмитисячник, 15 днів туди й назад</span></div>
+   <div class="ti rv" style="--d:.55s"><i>2016</i><span>Перше сходження на Еверест</span></div>
+   <div class="ti rv" style="--d:.65s"><i>2017</i><span>Еверест із 13 гуркхами до 200-річчя їхньої служби</span></div>
+   <div class="ti rv" style="--d:.75s"><i>2018</i><span>MBE від королеви й відхід із армії</span></div>
+  </div>
+  <div class="vs rv" style="--d:.95s"><div class="card"><h3>Безпечна дорога</h3><p>Запрошення до SAS і армійська пенсія</p></div><div class="x">VS</div><div class="card"><h3>Вибір 2018 року</h3><p>Гори на повний робочий день</p></div></div>`});
+
+/* 6 */ S.push({cls:'bgB',lay:'maplay',map:true,
+  photos:[P('p05','Пурджа на вершині з прапором Project Possible','50% 30%'),P('p14','Команда в червоних костюмах на вершині','50% 40%')],
+  html:`<p class="kick rv">Виклик · Project Possible</p><h2 class="rv" style="--d:.2s">14 вершин за 6 місяців і 6 днів</h2>
+  <div class="big rv" style="--d:.4s"><b id="dayN" style="color:#fff">0</b><small>день із 189</small></div>
+  <div class="now rv" style="--d:.5s" id="nowPeak">Старт: Аннапурна</div>
+  <div class="prog rv" style="--d:.6s" id="prog">${'<i></i>'.repeat(14)}</div>
+  <p class="t rv" style="--d:.7s">Попередній рекорд тримався понад <b>7 років</b>. Пурджа йшов із додатковим киснем, а в 2023 році його результат побили (92 дні).</p>
+  ${FACT('Мету він оголосив публічно: 14 вершин за 7 місяців. Відступити стало дорожче, ніж дійти. Закінчив за <b>6 місяців і 6 днів</b>.',1.0)}`});
+
+/* 7 */ S.push({cls:'bgA',lay:'trio',
+  photos:[P('p07','Черга альпіністів до вершини Евересту','50% 40%'),P('p14','Команда на вершині','50% 40%'),P('p18','Схід сонця на вершині','50% 20%')],
+  html:`<p class="kick rv">Project Possible</p><h2 class="rv" style="--d:.2s">Що сталося за цифрами та кадрами</h2>
+  <div class="cards c2">
+   <div class="card rv" style="--d:.4s"><h3>5 за 12 днів</h3><p>П’ять восьмитисячників 12–24 травня.</p></div>
+   <div class="card rv" style="--d:.55s"><h3>48 годин</h3><p>Еверест, Лхоцзе й Макалу поспіль.</p></div>
+   <div class="card rv" style="--d:.7s"><h3>Фото черги</h3><p>22 травня він зняв натовп біля вершини Евересту. Знімок облетів світ.</p></div>
+   <div class="card rv" style="--d:.85s"><h3>Дозвіл Китаю</h3><p>1 жовтня Китай погодив Шишабангму на прохання Непалу.</p></div>
+  </div>
+  ${FACT('Рекорд не став важливішим за людей: команда допомогла врятувати щонайменше <b>трьох</b> альпіністів у біді.',1.1)}`});
+
+/* 8 */ S.push({cls:'bgC',lay:'trio',
+  photos:[P('p10','Десять непальців із прапором на К2','50% 40%'),P('p08','Пурджа в куртці K2 Winter','50% 30%'),P('p16','Команда із прапорцями молитви','50% 40%')],
+  html:`<p class="kick rv">Історична мить</p><h2 class="rv" style="--d:.2s">К2 взимку: перші в історії</h2>
+  <div class="cards c2">
+   <div class="card rv" style="--d:.4s"><h3>16.01.2021, 16:58</h3><p>Десять непальців стали на вершину К2 (8611 м) у найсуворіших умовах.</p></div>
+   <div class="card rv" style="--d:.55s"><h3>Шторм</h3><p>Зруйнував нижні табори й забрав частину спорядження.</p></div>
+   <div class="card rv" style="--d:.7s"><h3>Рішення</h3><p>Три непальські команди вирішили йти разом, як одна.</p></div>
+   <div class="card rv" style="--d:.85s"><h3>Без кисню</h3><p>Пурджа піднявся без додаткового кисню, першим узимку.</p></div>
+  </div>
+  ${FACT('Три окремі команди могли змагатися за славу. Натомість вони об’єднали зусилля й зійшли на вершину <b>разом</b>. Це приклад лідерства без боротьби за першість.',1.1)}`});
+
+/* 9 */ S.push({cls:'bgD',lay:'trio',
+  photos:[P('p15','Підйом без кисню, хмари внизу','50% 25%'),P('p13','Над хмарами','50% 25%'),P('p01','Пурджа на льодовику перед штурмом','50% 30%')],
+  html:`<p class="kick rv">Після 2019</p><h2 class="rv" style="--d:.2s">Рекорди без кисню і далі</h2>
+  <div class="tl">
+   <div class="ti rv" style="--d:.4s"><i>2022</i><span>Канченджанга, Еверест і Лхоцзе без кисню за 8 діб 23 години</span></div>
+   <div class="ti rv" style="--d:.6s"><i>2024</i><span>Усі 14 восьмитисячників без кисню (2 роки 5 місяців) і завершення Seven Summits</span></div>
+   <div class="ti rv" style="--d:.8s"><i>2025–26</i><span>50-й восьмитисячник (Нанга-Парбат), потім 56-й</span></div>
+  </div>
+  <p class="lead rv" style="--d:1s;margin-top:1.2rem">У травні 2026 він пройшов від Евересту до Лхоцзе без кисню за <b>13 годин</b>.</p>
+  ${FACT('Кожен рекорд відкривав наступну мету: це називають «рухомою планкою».',1.2)}`});
+
+/* 10 */ S.push({cls:'bgA',lay:'duo',
+  photos:[P('p12','Зосереджений погляд у капюшоні','50% 30%'),P('p09','Портрет у кепці Nimsdai','50% 28%')],
+  html:`<p class="kick rv">Особистість</p><h2 class="rv" style="--d:.2s">Психологічний портрет у шести рисах</h2>
+  <div class="cards c2">
+   <div class="card rv" style="--d:.35s"><h3>Цілеспрямованість</h3><p>Одна мета, жорсткий дедлайн.</p><em>14 вершин за 189 днів</em></div>
+   <div class="card rv" style="--d:.45s"><h3>Впевненість</h3><p>Береться за те, чого ще не робив.</p><em>Лобуче-Іст без досвіду</em></div>
+   <div class="card rv" style="--d:.55s"><h3>Стресостійкість</h3><p>Діє точно за втоми й небезпеки.</p><em>К2 взимку без кисню</em></div>
+   <div class="card rv" style="--d:.65s"><h3>Схильність до ризику</h3><p>Готовий ламати безпечний шлях.</p><em>Відмова від SAS і пенсії</em></div>
+   <div class="card rv" style="--d:.75s"><h3>Самодисципліна</h3><p>Планує логістику й відновлення.</p><em>3 вершини за 48 годин</em></div>
+   <div class="card rv" style="--d:.85s"><h3>Внутрішній двигун</h3><p>Мета важливіша за схвалення.</p><em>56 восьмитисячників</em></div>
+  </div>
+  <p class="small rv" style="--d:1.1s">Це інтерпретація публічних вчинків та інтерв’ю, а не психологічний діагноз.</p>`});
+
+/* 11 */ S.push({cls:'bgB',lay:'trio',
+  photos:[P('p16','Команда разом на базовому таборі','50% 40%'),P('p17','Посмішка лідера','50% 25%'),P('p01','Пурджа в горах','50% 30%')],
+  html:`<p class="kick rv">Мотивація</p><h2 class="rv" style="--d:.2s">Що рухає таким лідером?</h2>
+  <div class="cards c2">
+   <div class="card rv" style="--d:.4s"><h3>Довести можливе</h3><p>Назва фільму «Nothing Is Impossible» стала його девізом.</p></div>
+   <div class="card rv" style="--d:.55s"><h3>Змінити межі</h3><p>Пізніші проєкти без кисню виросли з цієї ідеї.</p></div>
+   <div class="card rv" style="--d:.7s"><h3>Гордість за Непал</h3><p>К2 2021 здобула команда виключно з непальців.</p></div>
+   <div class="card rv" style="--d:.85s"><h3>Місія поза рекордами</h3><p>Фонд Nimsdai допомагає гірським громадам і чистить схили від сміття.</p></div>
+  </div>
+  ${FACT('Психолог Д. Макклелланд назвав би це «високою потребою досягнень»: такі люди ставлять складні, але досяжні цілі й одразу бачать результат.',1.1)}`});
+
+/* 12 */ S.push({cls:'bgC',lay:'duo',
+  photos:[P('p14','Команда лідера на вершині','50% 40%'),P('p11','Пурджа серед команди','50% 35%')],
+  html:`<p class="kick rv">Керівництво</p><h2 class="rv" style="--d:.2s">Стиль лідерства: три моделі в одній людині</h2>
+  <div class="cards c3">
+   <div class="card rv" style="--d:.4s"><h3>Трансформаційний</h3><p>Дає візію й надихає на більше (Б. Бас).</p><em>2017: 13 гуркхів на Евересті</em></div>
+   <div class="card rv" style="--d:.55s"><h3>Ситуаційний</h3><p>Змінює підхід під людей і умови (Герсі, Бланчард).</p><em>К2 2021: три команди разом</em></div>
+   <div class="card rv" style="--d:.7s"><h3>Директивний</h3><p>У критичний момент дає чіткі команди.</p><em>Вікно погоди: хто, коли, з яким киснем</em></div>
+  </div>
+  <p class="t rv" style="--d:.95s;margin-top:1.1rem"><b>Чому за ним ішли?</b> Не через посаду, а через авторитет: ішов першим сам, мав результат, дав спільну мету й визнання (MBE, Лафборо, Netflix).</p>
+  ${FACT('У 2019 році він ішов поруч зі шерпами Мінгмою Девідом, Лакпою Денді, Гельдженом і Тенсі Касангом як «перший серед рівних».',1.2)}`});
+
+/* 13 */ S.push({cls:'bgA good',lay:'trio',
+  photos:[P('p11','Команда радіє на вершині','50% 35%'),P('p18','Схід сонця на вершині','50% 20%'),P('p05','Тріумф із прапором','50% 30%')],
+  html:`<p class="kick rv" style="color:var(--good)">Переваги</p><h2 class="rv" style="--d:.2s">Позитивні якості лідера</h2>
+  <div class="cards c2">
+   <div class="card rv" style="--d:.4s"><h3>Рішучість</h3><p>Відмовився від SAS і пенсії заради мрії (2018).</p></div>
+   <div class="card rv" style="--d:.5s"><h3>Дисциплінованість</h3><p>6 вершин навесні 2019 за 31 день.</p></div>
+   <div class="card rv" style="--d:.6s"><h3>Стресостійкість</h3><p>Досвід SBS і робота в зоні смерті.</p></div>
+   <div class="card rv" style="--d:.7s"><h3>Впевненість</h3><p>Оголосив 14 вершин за 7 місяців, а закінчив за 6 і 6 днів.</p></div>
+   <div class="card rv" style="--d:.8s"><h3>Стратегічне мислення</h3><p>Порядок вершин за погодою й дозволом Китаю.</p></div>
+   <div class="card rv" style="--d:.9s"><h3>Здатність надихати</h3><p>Фільм Netflix 2021 привів у гори мільйони глядачів.</p></div>
+  </div>
+  ${FACT('Лідер вимірюється не лише власними рекордами, а й тим, скільки людей він зробив сміливішими. Фільм «14 Peaks: Nothing Is Impossible» вийшов у 2021 році.',1.1)}`});
+
+/* 14 */ S.push({cls:'bgD bad',lay:'duo',
+  photos:[P('p06','Складний підйом із мотузками','50% 25%'),P('p03','Команда над хмарами','50% 40%')],
+  html:`<p class="kick rv" style="color:var(--bad)">Тіньова сторона</p><h2 class="rv" style="--d:.2s">Негативні якості та суперечливі риси</h2>
+  <div class="cards c2">
+   <div class="card rv" style="--d:.4s"><h3>Амбітність</h3><p>Швидкість важливіша за точність: у 2019 він зупинився на передвершині Дхаулагірі й на гребені Манаслу.</p><em>Виправив у 2021 році</em></div>
+   <div class="card rv" style="--d:.55s"><h3>Ризик</h3><p>Ризик лягає й на людей поруч, які не обирали такої небезпеки.</p></div>
+   <div class="card rv" style="--d:.7s"><h3>Тиск публічних заяв</h3><p>Оголошені терміни й рекорди створюють тиск на команду й самого лідера (гіпотеза).</p></div>
+   <div class="card rv" style="--d:.85s"><h3>Високий темп</h3><p>Нетерпіння до повільніших і виснаження (гіпотеза).</p></div>
+  </div>
+  <p class="small rv" style="--d:1.05s">Верифікація вершин — публічний факт, решта — гіпотези для аналізу.</p>
+  ${FACT('Сильна риса лідера — уміти визнавати прогалини. Пропущені 2019 року передвершини він пройшов у 2021 році, щоб підтвердити свої рекорди.',1.2)}`});
+
+/* 15 */ S.push({cls:'bgC',lay:'trio',
+  photos:[P('p04','Колона альпіністів у хмарах','50% 40%'),P('p13','Підйом над хмарами','50% 25%'),P('p01','Пурджа на льодовику','50% 30%')],
+  html:`<p class="kick rv">Екстремум і ціна успіху</p><h2 class="rv" style="--d:.2s">Лідерство там, де бракує повітря</h2>
+  <div class="alt">
+   <div style="--h:100%;--d:.5s"><b>8 848 м</b><span>Еверест</span></div>
+   <div style="--h:90%;--d:.65s"><b>8 000 м</b><span>Зона смерті</span></div>
+   <div style="--h:61%;--d:.8s"><b>5 364 м</b><span>База</span></div>
+   <div style="--h:6%;--d:.95s"><b>0 м</b><span></span></div>
+  </div>
+  <p class="t rv" style="--d:1s">На вершині Евересту в повітрі приблизно <b>третина</b> кисню. Рішення треба ухвалювати в короткому погодному вікні.</p>
+  <div class="cards c2" style="margin-top:.9rem">
+   <div class="card rv" style="--d:1.15s"><h3>Тіло й психіка</h3><p>Місяці нестачі кисню, сну й відповідальність за людей.</p></div>
+   <div class="card rv" style="--d:1.3s"><h3>Життя й дім</h3><p>Лавини, холод і довгі відсутності вдома.</p></div>
+  </div>`});
+
+/* 16 */ S.push({cls:'full mem bgA',full:true,
+  photos:[P('p18','Схід сонця на вершині','50% 30%')],
+  gallery:[P('p12','Пурджа у капюшоні','50% 30%'),P('p08','Пурджа в куртці K2 Winter','50% 30%')],
+  html:`<p class="kick rv" style="--d:.4s;color:#ff9a84">Пам’ять</p>
+  <h2 class="rv" style="--d:.55s">Броуд-Пік, 30 липня 2026</h2>
+  <div class="tl">
+   <div class="ti rv" style="--d:.8s"><i>30.07</i><span>Близько полудня лавина накрила експедицію на Броуд-Піку (8051 м, Каракорум). Загинули десять альпіністів.</span></div>
+   <div class="ti rv" style="--d:1s"><i>1.08</i><span>Компанія Elite Exped підтвердила загибель Пурджі.</span></div>
+   <div class="ti rv" style="--d:1.2s"><i>2.08</i><span>Тіло Пурджі та ще шістьох альпіністів знайшли й підняли рятувальники.</span></div>
+  </div>
+  <p class="t rv" style="--d:1.45s;margin-top:1.1rem">За тиждень до цього на горі лежав свіжий сніг, і більшість команд уже поїхали з базового табору. Пурджа підкорив Броуд-Пік ще <b>26 липня 2019</b>. Причини трагедії розслідують, припущень ми не робимо.</p>`});
+
+/* 17 */ S.push({cls:'bgB',lay:'trio',
+  photos:[P('p05','Вершина з прапором','50% 30%'),P('p17','Усміхнений Пурджа','50% 25%'),P('p01','Пурджа в горах','50% 30%')],
+  html:`<p class="kick rv">Висновки</p><h2 class="rv" style="--d:.2s">Головний урок лідерства</h2>
+  <div class="cards c3">
+   <div class="card rv" style="--d:.4s"><h3>Портрет</h3><p>Цілеспрямованість, витривалість, сенс і готовність до ризику.</p></div>
+   <div class="card rv" style="--d:.55s"><h3>Сильне</h3><p>Рішучість, дисципліна, вміння об’єднувати.</p></div>
+   <div class="card rv" style="--d:.7s"><h3>Ризики</h3><p>Амбітність і тиск на команду.</p></div>
+  </div>
+  <p class="t rv" style="--d:.9s;margin-top:1.1rem"><b>Як застосувати:</b> ціль із датою, щоденна звичка, виклик +10%, план А-Б-В і право команди сказати «стоп».</p>
+  <p class="quote rv" style="--d:1.1s">Справжній лідер уміє не лише дійти, а й відповідально повести за собою.</p>
+  <p class="small rv" style="--d:1.3s">Пам’яті Нірмала Пурджі (1983–2026)</p>`});
+
+/* ---------- map data (slide 6) ---------- */
+const PEAKS=[
+ ['Аннапурна',0,542,410],['Дхаулагірі',19,500,398],['Канченджанга',22,762,458],['Еверест',29,688,430],['Лхоцзе',29,702,452],
+ ['Макалу',31,728,434],['Нанга-Парбат',71,86,92],['Гашербрум I',83,182,90],['Гашербрум II',86,216,106],['К2',92,176,58],
+ ['Броуд-Пік',94,212,70],['Чо-Ойю',153,660,436],['Манаслу',157,584,420],['Шишабангма',189,628,454]];
+function mapHTML(){
+  const pts=PEAKS.map(p=>p[2]+','+p[3]).join(' ');
+  let segs='',dots='';
+  for(let i=1;i<PEAKS.length;i++){const a=PEAKS[i-1],b=PEAKS[i];const len=Math.hypot(b[2]-a[2],b[3]-a[3]);
+    segs+=`<line class="seg" data-i="${i}" x1="${a[2]}" y1="${a[3]}" x2="${b[2]}" y2="${b[3]}" stroke="#f5b73c" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len}" opacity="0"/>`;}
+  PEAKS.forEach((p,i)=>{dots+=`<g class="dot" data-i="${i}" opacity="0"><circle class="halo" cx="${p[2]}" cy="${p[3]}" r="10" fill="none" stroke="#f5b73c" stroke-width="2.4"/><circle cx="${p[2]}" cy="${p[3]}" r="9.5" fill="#f5b73c" stroke="#fff" stroke-width="2"/><text x="${p[2]}" y="${p[3]+4.2}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#08131f">${i+1}</text></g>`;});
+  return `<div class="mapbox rv" style="--d:.4s"><span class="cap">Схематична карта: Гімалаї та Каракорум</span>
+  <svg viewBox="0 0 820 520" preserveAspectRatio="xMidYMid meet">
+   <g stroke="#ffffff" stroke-opacity=".07">${Array.from({length:9},(_,k)=>`<line x1="${k*100}" y1="0" x2="${k*100}" y2="520"/>`).join('')}${Array.from({length:6},(_,k)=>`<line x1="0" y1="${k*100}" x2="820" y2="${k*100}"/>`).join('')}</g>
+   <path d="M40 120 C200 40 330 160 470 300 S690 420 800 440" fill="none" stroke="#9cc7e6" stroke-opacity=".28" stroke-width="46" stroke-linecap="round"/>
+   <path d="M40 120 C200 40 330 160 470 300 S690 420 800 440" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="3 9"/>
+   <text x="70" y="170" font-size="17" font-weight="700" fill="#fff" fill-opacity=".5">КАРАКОРУМ · ПАКИСТАН</text>
+   <text x="470" y="500" font-size="17" font-weight="700" fill="#fff" fill-opacity=".5">ГІМАЛАЇ · НЕПАЛ, ТИБЕТ</text>
+   ${segs}${dots}
+   <text id="mapLabel" x="400" y="260" text-anchor="middle" font-size="25" font-weight="800" fill="#fff" opacity="0"></text>
+  </svg></div>`;
+}
+
+/* ---------- render ---------- */
+const deck=document.getElementById('deck');
+const help=location.search.includes('help'); if(help) document.body.classList.add('help');
+const rots=[-2.2,1.8,-1.4,2.2];
+function frame(p,i,delay){
+  const fig=document.createElement('figure'); fig.className='ph';
+  fig.style.setProperty('--r',rots[i%4]+'deg'); fig.style.setProperty('--d',delay+'s');
+  fig.dataset.file='img/'+p.f+'.jpg — '+p.d;
+  const img=document.createElement('img'); img.alt=p.d; img.decoding='async';
+  if(p.pos) img.style.objectPosition=p.pos;
+  img.onerror=()=>fig.classList.add('missing'); img.src='img/'+p.f+'.jpg'; fig.appendChild(img); return fig;
+}
+S.forEach(s=>{
+  const el=document.createElement('section'); el.className='slide '+s.cls;
+  if(s.full){
+    el.innerHTML=`<div class="fullbg"></div><div class="shade"></div>${flags}<div class="txt">${s.html}</div>`;
+    const f=frame(s.photos[0],0,0); f.style.setProperty('--r','0deg'); el.querySelector('.fullbg').appendChild(f);
+    if(s.gallery){const g=document.createElement('div'); g.className='gal'; s.gallery.forEach((p,i)=>g.appendChild(frame(p,i+1,1.2+i*.3))); el.appendChild(g);}
+  } else {
+    el.innerHTML=`<div class="aur"></div>`+ridge+flags+`<div class="txt">${s.html}</div>`;
+    const pics=document.createElement('div'); pics.className='pics '+(s.lay||'trio');
+    if(s.map) pics.insertAdjacentHTML('beforeend',mapHTML());
+    s.photos.forEach((p,i)=>pics.appendChild(frame(p,i,.35+i*.25)));
+    el.appendChild(pics);
+  }
+  deck.appendChild(el);
+});
+
+/* ---------- map animation ---------- */
+let mapTok=0;
+function runMap(el){
+  const tok=++mapTok;
+  const dayN=el.querySelector('#dayN'), now=el.querySelector('#nowPeak'), prog=[...el.querySelectorAll('#prog i')];
+  const segs=[...el.querySelectorAll('.seg')], dots=[...el.querySelectorAll('.dot')], label=el.querySelector('#mapLabel');
+  segs.forEach(s=>{s.style.opacity=0;s.getAnimations().forEach(a=>a.cancel());}); dots.forEach(d=>d.setAttribute('opacity',0)); prog.forEach(p=>p.classList.remove('on'));
+  dayN.textContent='0'; now.textContent='Старт: Аннапурна'; label.setAttribute('opacity',0);
+  const T=PEAKS.map((p,i)=>1100+p[1]*40+i*330);
+  const t0=performance.now();
+  PEAKS.forEach((p,i)=>{
+    setTimeout(()=>{ if(tok!==mapTok) return;
+      const d=dots[i]; d.setAttribute('opacity',1);
+      const halo=d.querySelector('.halo'); halo.animate([{r:10,opacity:.9},{r:44,opacity:0}],{duration:1100,iterations:2});
+      prog[i].classList.add('on');
+      now.textContent=(i+1)+' / 14 · '+p[0];
+      label.textContent=p[0]; label.setAttribute('x',p[2]<300?p[2]+150:Math.min(690,Math.max(130,p[2]))); label.setAttribute('y',p[2]<300?p[3]-32:p[3]-30);
+      label.setAttribute('opacity',1); label.animate([{opacity:0},{opacity:1}],{duration:400});
+    },T[i]);
+    if(i>0){const seg=segs[i-1], dur=Math.max(380,T[i]-T[i-1]-80);
+      setTimeout(()=>{ if(tok!==mapTok) return; seg.style.opacity=1;
+        const L=+seg.getAttribute('stroke-dasharray'); seg.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:dur,fill:'forwards',easing:'ease-in-out'}); },T[i-1]+60);}
+  });
+  (function tick(t){ if(tok!==mapTok) return; const e=t-t0; let day=0;
+    for(let i=0;i<PEAKS.length;i++){ if(e>=T[i]) day=PEAKS[i][1]; else { if(i>0){const f=(e-T[i-1])/(T[i]-T[i-1]); day=PEAKS[i-1][1]+(PEAKS[i][1]-PEAKS[i-1][1])*Math.max(0,f);} break; } }
+    dayN.textContent=Math.round(day); if(e<T[T.length-1]+300) requestAnimationFrame(tick); else dayN.textContent='189'; })(t0);
+}
+
+/* ---------- typewriter on hero ---------- */
+let typeTok=0;
+function typeHero(el){
+  const tag=el.querySelector('#tag'); if(!tag) return; const txt=tag.dataset.text, tok=++typeTok; tag.textContent='';
+  let i=0; setTimeout(function step(){ if(tok!==typeTok) return; tag.textContent=txt.slice(0,++i); if(i<txt.length) setTimeout(step,38); },1100);
+}
+
+/* ---------- navigation ---------- */
+const slides=[...document.querySelectorAll('.slide')], dots=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('i'); d.onclick=()=>go(i); dots.appendChild(d);});
+let cur=-1;
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i)); if(i===cur) return;
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i)); cur=i;
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.getElementById('count').textContent=(i+1)+' / '+slides.length;
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  history.replaceState(null,'','#'+(i+1));
+  const s=slides[i];
+  s.querySelectorAll('.num').forEach(countUp);
+  if(s.querySelector('#dayN')) runMap(s); else mapTok++;
+  if(s.querySelector('#tag')) typeHero(s);
+}
+function countUp(el){
+  const to=+el.dataset.n,t0=performance.now(),dur=1800;
+  (function tick(t){const p=Math.min(1,(t-t0)/dur); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick);})(t0);
+}
+const next=()=>go(cur+1), prev=()=>go(cur-1);
+document.getElementById('next').onclick=next; document.getElementById('prev').onclick=prev;
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
+document.getElementById('fs').onclick=fs;
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home') go(0); else if(e.key==='End') go(slides.length-1);
+  else if(['f','а'].includes(e.key.toLowerCase())) fs();
+});
+let x0=null; addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) dx<0?next():prev(); x0=null;});
+addEventListener('wheel',(()=>{let lock=0;return e=>{if(Date.now()<lock||Math.abs(e.deltaY)<30)return; lock=Date.now()+900; e.deltaY>0?next():prev();};})(),{passive:true});
+addEventListener('mousemove',e=>{const r=document.documentElement.style; r.setProperty('--mx',(e.clientX/innerWidth-.5)*2); r.setProperty('--my',(e.clientY/innerHeight-.5)*2);});
+go((parseInt(location.hash.slice(1))||1)-1);
+
+/* ---------- snow ---------- */
+const cv=document.getElementById('snow'),cx=cv.getContext('2d'); let W,H,flakes=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;flakes=Array.from({length:Math.round(W/12)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.6,v:Math.random()*.9+.3,s:Math.random()*Math.PI*2}));}
+addEventListener('resize',rs); rs();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function f(){cx.clearRect(0,0,W,H);cx.fillStyle='#fff';
+  flakes.forEach(o=>{o.y+=o.v;o.s+=.012;o.x+=Math.sin(o.s)*.5;if(o.y>H){o.y=-5;o.x=Math.random()*W}cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.fill();});requestAnimationFrame(f);})();
+</script>
+</body>
+</html>
